@@ -1,0 +1,25 @@
+# Render "Blueprint": deploys BLAISE with a persistent disk so users, photos and voice notes survive restarts.
+# NOTE: persistent disks need a PAID plan (starter). The free plan loses all data on every restart.
+services:
+  - type: web
+    name: blaise
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_USER
+        value: ADMIN
+      - key: ADMIN_PASS
+        sync: false          # Render will ask you to type this when you deploy. Choose a LONG password.
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: blaise-data
+      mountPath: /var/data
+      sizeGB: 2
